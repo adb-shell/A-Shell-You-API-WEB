@@ -1,7 +1,6 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <img src="@/assets/logo.png" alt="logo" class="login-logo"/>
       <div class="login-title">大仙会议后端API</div>
 
       <el-form v-if="!disablePwd" label-position="top" class="login-form">
@@ -272,13 +271,6 @@ h1 {
   width: 24px;
   height: 24px;
   margin-right: 10px;
-}
-
-.login-logo {
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 12px;
-  display: block;
 }
 
 .login-title {
