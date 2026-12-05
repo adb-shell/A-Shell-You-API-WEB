@@ -38,15 +38,20 @@
             <el-tag>{{ row.max_devices === -1 ? T('Unlimited') : (row.max_devices || 1) }}</el-tag>
           </template>
         </el-table-column>
+        <el-table-column label="封禁状态" width="110"><template #default="{row}">
+          <el-tag :type="row.banned ? 'danger' : 'success'">{{ row.banned ? '已封禁' : '正常' }}</el-tag>
+        </template></el-table-column>
         <el-table-column prop="remark" :label="T('Remark')" align="center" width="220" show-overflow-tooltip />
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180" />
         <el-table-column prop="updated_at" :label="T('UpdatedAt')" align="center" width="180" />
-        <el-table-column :label="T('Actions')" align="center" header-align="center" width="680" fixed="right">
+        <el-table-column :label="T('Actions')" align="center" header-align="center" width="900" fixed="right">
           <template #default="{row}">
             <div class="action-row">
               <el-button @click="toTag(row)">{{ T('UserTags') }}</el-button>
               <el-button @click="toAddressBook(row)">{{ T('UserAddressBook') }}</el-button>
               <el-button type="primary" @click="toUserDevice(row)">{{ T('DeviceManage') }}</el-button>
+              <el-button :type="row.banned ? 'success' : 'danger'" @click="changeAccountBan(row, getList)">{{ row.banned ? '解禁' : '封禁' }}</el-button>
+              <el-button :disabled="row.banned" @click="createActivation(row)">设备激活码</el-button>
               <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
               <el-button type="warning" @click="changePass(row)">{{ T('ResetPassword') }}</el-button>
               <el-button type="danger" @click="remove(row)">{{ T('Delete') }}</el-button>
@@ -68,6 +73,7 @@
 </template>
 
 <script setup>
+  import { changeAccountBan, createActivation } from './composables/security'
   import { useRepositories, useDel, useToEditOrAdd, useChangePwd } from '@/views/user/composables'
   import { T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'

@@ -35,6 +35,7 @@
         <el-table-column prop="username" :label="T('Username')" align="center" width="140" />
         <el-table-column prop="hostname" label="主机名" align="center" show-overflow-tooltip />
         <el-table-column prop="uuid" :label="T('Uuid')" align="center" show-overflow-tooltip />
+        <el-table-column prop="key_fingerprint" label="设备密钥指纹" align="center" show-overflow-tooltip />
         <el-table-column prop="platform" :label="T('Platform')" align="center" width="120" />
         <el-table-column prop="ip" :label="T('Ip')" align="center" width="150" />
         <el-table-column :label="T('Status')" align="center" width="120">

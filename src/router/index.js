@@ -179,6 +179,12 @@ export const asyncRoutes = [
         component: () => import('@/views/user/token.vue'),
       },
       {
+        path: '/accountBans',
+        name: 'AccountBans',
+        meta: { title: '封禁列表', icon: 'Lock' },
+        component: () => import('@/views/user/bans.vue'),
+      },
+      {
         path: '/loginLog',
         name: 'LoginLog',
         meta: { title: 'LoginLog', icon: 'List' /*keepAlive: true*/ },
