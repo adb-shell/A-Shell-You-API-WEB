@@ -1,4 +1,6 @@
 # RustDesk API Web
+
+2026-12-06：设备登录改为账号密码自动绑定；用户管理移除一次性激活码入口。设备管理、数量上限和封禁/解禁保持。配套API须升级到自动绑定版本，现有账号和绑定不清空。
 # 基于 Vue3 + Element Plus 的后台, 适用于 [RustDesk API](https://github.com/lejianwen/rustdesk-api)
 
 <a href="https://github.com/vuejs/vue-next">

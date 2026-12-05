@@ -51,7 +51,6 @@
               <el-button @click="toAddressBook(row)">{{ T('UserAddressBook') }}</el-button>
               <el-button type="primary" @click="toUserDevice(row)">{{ T('DeviceManage') }}</el-button>
               <el-button :type="row.banned ? 'success' : 'danger'" @click="changeAccountBan(row, getList)">{{ row.banned ? '解禁' : '封禁' }}</el-button>
-              <el-button :disabled="row.banned" @click="createActivation(row)">设备激活码</el-button>
               <el-button @click="toEdit(row)">{{ T('Edit') }}</el-button>
               <el-button type="warning" @click="changePass(row)">{{ T('ResetPassword') }}</el-button>
               <el-button type="danger" @click="remove(row)">{{ T('Delete') }}</el-button>
@@ -73,7 +72,7 @@
 </template>
 
 <script setup>
-  import { changeAccountBan, createActivation } from './composables/security'
+  import { changeAccountBan } from './composables/security'
   import { useRepositories, useDel, useToEditOrAdd, useChangePwd } from '@/views/user/composables'
   import { T } from '@/utils/i18n'
   import { DISABLE_STATUS, ENABLE_STATUS } from '@/utils/common_options'
